@@ -41,7 +41,7 @@
         "url": "https://sethhobson.com/projects/maverick-mcp/",
         "name": "Maverick MCP Stock Market Server",
         "description": "An overview of Maverick MCP, a local MCP server for stock analysis, screening, portfolio tracking, and Python backtesting.",
-        "dateModified": "2026-11-06",
+        "dateModified": "2026-12-24",
         "author": { "@id": "https://sethhobson.com/#person" },
         "about": { "@id": "https://sethhobson.com/projects/maverick-mcp/#software" },
         "isPartOf": { "@id": "https://sethhobson.com/#website" },
@@ -87,9 +87,10 @@
     <h1>Maverick MCP Stock Market Server</h1>
     <p class="title-line">Open source stock analysis that runs on your computer</p>
     <p class="project-lede">Maverick MCP is my open-source stock market server for the Model Context Protocol (MCP), the standard that lets an AI assistant call outside tools. It connects an assistant to Yahoo Finance data for stock analysis, screening, portfolio tracking, and Python backtesting. The server runs on your computer and keeps your portfolio, watchlists, and trade journal in a local database. Its core tools don't need an API key.</p>
-    <p class="updated">Updated <time datetime="2026-11-06">November 6, 2026</time>.</p>
+    <p class="updated">Updated <time datetime="2026-12-24">December 24, 2026</time>.</p>
     <ul class="links">
       <li><a href="https://github.com/wshobson/maverick-mcp">Source on GitHub</a></li>
+      <li><a href="https://pypi.org/project/maverick-stock-mcp/">Package on PyPI</a></li>
       <li><a href="https://github.com/wshobson/maverick-mcp/blob/main/docs/runbooks/mcp-clients.md">MCP client setup</a></li>
     </ul>
   </header>
@@ -101,7 +102,7 @@
         <h2 id="maverick-facts">At a glance</h2>
         <ul class="facts">
           <li><strong>Creator and maintainer:</strong> I created it and maintain it as <a href="https://github.com/wshobson">wshobson</a> on GitHub</li>
-          <li><strong>Tools:</strong> 38 core tools in release v1.2.1, plus 12 optional backtesting tools and 3 optional research tools</li>
+          <li><strong>Tools:</strong> 49 core tools in release v1.3.0, plus 12 optional backtesting tools and 3 optional research tools</li>
           <li><strong>Market data:</strong> Yahoo Finance through yfinance, with no API key for core tools</li>
           <li><strong>Storage:</strong> local SQLite by default, with optional PostgreSQL and Redis</li>
           <li><strong>Clients:</strong> Claude Desktop, Claude Code, Codex, Cursor, VS Code, and other MCP clients</li>
@@ -117,8 +118,9 @@
           <thead><tr><th>Area</th><th>What you can do</th></tr></thead>
           <tbody>
             <tr><td>Market data and technical analysis</td><td>Get quotes, historical prices, fundamentals, RSI, MACD, and observed support and resistance levels</td></tr>
-            <tr><td>Stock screening</td><td>Run bullish, bearish, and supply and demand screens over the symbols you have loaded</td></tr>
-            <tr><td>Portfolio tracking</td><td>Record positions, calculate average cost and profit or loss, review risk, manage watchlists, and keep a trade journal</td></tr>
+            <tr><td>Company data</td><td>Get options chains with estimated Greeks, earnings dates and estimates, news, financial statements, insider trades, SEC filings, and analyst ratings</td></tr>
+            <tr><td>Stock screening</td><td>Run bullish, bearish, and supply and demand screens over symbols you have loaded and the largest US stocks</td></tr>
+            <tr><td>Portfolio tracking</td><td>Record positions or import them from a broker's CSV file, calculate average cost and profit or loss, review risk, manage watchlists, and keep a trade journal</td></tr>
             <tr><td>Optional backtesting and research</td><td>Test strategies on historical data, compare results, or research companies and sectors with source citations</td></tr>
           </tbody>
         </table>
@@ -134,8 +136,8 @@
       <section aria-labelledby="maverick-start">
         <p class="section-label">run install</p>
         <h2 id="maverick-start">Run the server</h2>
-        <p>Install Python 3.12 or later and uv. An MCP client that uses STDIO can then start the tagged release directly:</p>
-        <pre><code>uvx --from "git+https://github.com/wshobson/maverick-mcp@v1.2.1" maverick-mcp --transport stdio</code></pre>
+        <p>Install <a href="https://docs.astral.sh/uv/getting-started/installation/">uv</a>, which downloads Python for you if you don't have version 3.12 or later. An MCP client that uses STDIO can then start the latest release from PyPI:</p>
+        <pre><code>uvx maverick-stock-mcp</code></pre>
         <p>The <a href="https://github.com/wshobson/maverick-mcp">GitHub repository</a> covers installing from a clone, Docker, Streamable HTTP, the optional packages, and the configuration for each client.</p>
       </section>
 
